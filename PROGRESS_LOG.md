@@ -59,8 +59,56 @@ In Step 0.1, the progress log was added inside the existing `README.md` instead 
 
 ---
 
+## Step 0.2 --- Virtual environment and minimal FastAPI `/health` app
+
+**Status:** Done
+
+**What we did:**
+
+- Created the `backend/` and `backend/app/` folders.
+- Created a Python virtual environment at `backend/.venv` (Python 3.14.5).
+- Installed only the two packages needed right now: `fastapi==0.170.1` and `uvicorn==0.58.0`.
+- Recorded those packages in `requirements.txt`.
+- Created `backend/app/main.py` with a single `/health` endpoint.
+- Started the server with Uvicorn, requested `http://127.0.0.1:8000/health`, and confirmed it returned `200 OK` with `{"status":"ok"}`.
+- Stopped the test server cleanly.
+
+**Files added or updated:**
+
+- `backend/app/main.py` (new)
+- `requirements.txt` (added `fastapi==0.170.1` and `uvicorn==0.58.0`)
+- `PROGRESS_LOG.md` (this entry)
+- `backend/.venv/` (local only --- ignored by Git)
+
+**Simple explanation for beginners:**
+
+- **Virtual environment (`.venv`):** An isolated folder for this project's Python packages so they don't clash with other projects on your computer.
+- **`fastapi`:** The Python framework we use to build API endpoints.
+- **`uvicorn`:** The server that runs our FastAPI app so a browser or client can call it.
+- **`backend/app/main.py`:**
+  - `from fastapi import FastAPI` imports the framework.
+  - `app = FastAPI(title="NurtureAI")` creates the web app.
+  - `@app.get("/health")` tells FastAPI: when someone sends a GET request to `/health`, run `health_check()`.
+  - `return {"status": "ok"}` sends back a simple JSON message showing the server is alive.
+
+**How to run it yourself (PowerShell):**
+
+```powershell
+cd D:\NurtureAI\backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
+```
+
+Then open `http://127.0.0.1:8000/health` in your browser (or `http://127.0.0.1:8000/docs` for the automatic FastAPI docs page).
+
+**Mistakes / issues noticed:**
+
+- *Sandbox network block during `pip install`:* The first `pip install fastapi uvicorn` failed inside the sandbox because PyPI access is blocked there. Re-running with network access succeeded cleanly.
+
+---
+
 ## Next step
 
-**Step 0.2 --- Create Python virtual environment and minimal FastAPI app.**
+**Step 0.3 --- Add a basic automated test for `/health`.**
 
-Set up `.venv`, install `fastapi`, `uvicorn`, and `pytest`, record them in `requirements.txt`, build a tiny FastAPI app with a `/health` endpoint, run it, and verify it works.
+Install `pytest` and `httpx`, update `requirements.txt`, add `backend/tests/test_health.py` to test `GET /health` automatically, run `pytest`, and push once it passes.
