@@ -107,8 +107,47 @@ Then open `http://127.0.0.1:8000/health` in your browser (or `http://127.0.0.1:8
 
 ---
 
+## Step 0.3 --- Basic automated test for `/health`
+
+**Status:** Done (Phase 0 complete!)
+
+**What we did:**
+
+- Installed `pytest==9.2.0` and `httpx==0.29.0` inside `backend/.venv`.
+- Updated `requirements.txt` with those two packages.
+- Created `backend/tests/test_health.py` to automatically test `GET /health`.
+- Ran `python -m pytest -v` from `backend/` and got `1 passed, 1 warning in 0.66s`.
+
+**Files added or updated:**
+
+- `backend/tests/test_health.py` (new)
+- `requirements.txt` (added `pytest==9.2.0` and `httpx==0.29.0`)
+- `PROGRESS_LOG.md` (this entry)
+
+**Simple explanation for beginners:**
+
+- **`pytest`:** A tool that runs Python tests automatically so you don't have to manually open the browser after every change.
+- **`TestClient` (uses `httpx`):** Pretends to be a web client and calls your FastAPI endpoints *without* needing to start Uvicorn separately.
+- **`assert`:** Checks that something is true. If `status_code` is not `200` or the JSON is not `{"status": "ok"}`, the test fails loudly so you catch bugs early.
+
+**How to run tests yourself (PowerShell):**
+
+```powershell
+cd D:\NurtureAI\backend
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+*(Using `python -m pytest` makes sure Python can find the `app` folder cleanly.)*
+
+**Mistakes / issues noticed:**
+
+- *Command typo:* The first test command had an accidental space (`.\ .venv\Scripts\python.exe`) and failed with `CommandNotFoundException`. Removed the space and re-ran successfully.
+- *Deprecation warning:* Starlette printed `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` The test still passes; we can switch to `httpx2` later if needed.
+
+---
+
 ## Next step
 
-**Step 0.3 --- Add a basic automated test for `/health`.**
+**Phase 1 --- Step 1.1: Confirm local PostgreSQL connectivity.**
 
-Install `pytest` and `httpx`, update `requirements.txt`, add `backend/tests/test_health.py` to test `GET /health` automatically, run `pytest`, and push once it passes.
+Verify that PostgreSQL is running locally, check the exact database name (`NutureAI` vs `NurtureAI` from `.env`), and confirm our credentials work using `pg8000` (before adding SQLAlchemy or Alembic).
