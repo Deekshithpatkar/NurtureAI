@@ -185,8 +185,44 @@ D:\NurtureAI\backend\.venv\Scripts\python.exe D:\NurtureAI\backend\check_db.py
 
 ---
 
+## Phase 1 --- Step 1.2: Add app config (`config.py`) and SQLAlchemy database setup
+
+**Status:** Done
+
+**What we did:**
+
+- Installed `sqlalchemy==2.1.10` inside `backend/.venv` and added it to `requirements.txt`.
+- Created `backend/app/config.py` to load `APP_ENV` and `DATABASE_URL` from the root `.env` file.
+- Created `backend/app/database.py` with a SQLAlchemy engine, `SessionLocal`, and a `get_db()` helper.
+- Added a `GET /health/db` endpoint in `backend/app/main.py` that runs `SELECT 1` against PostgreSQL.
+- Added `test_database_health_check()` in `backend/tests/test_health.py`.
+- Ran `python -m pytest -v` and got `2 passed, 1 warning in 1.31s`.
+
+**Files added or updated:**
+
+- `backend/app/config.py` (new)
+- `backend/app/database.py` (new)
+- `backend/app/main.py` (added `GET /health/db`)
+- `backend/tests/test_health.py` (added `test_database_health_check`)
+- `requirements.txt` (added `sqlalchemy==2.1.10`)
+- `PROGRESS_LOG.md` (this entry)
+
+**Simple explanation for beginners:**
+
+- **`config.py`:** Keeps settings in one place instead of calling `load_dotenv()` in every file.
+- **SQLAlchemy `engine`:** Manages the connection pool to PostgreSQL. `pool_pre_ping=True` checks a connection is still alive before using it.
+- **`SessionLocal` & `get_db()`:** Gives each API request its own database session and always closes it cleanly in `finally`.
+- **`Depends(get_db)`:** FastAPI automatically calls `get_db()` when `/health/db` is requested and passes the session in as `db`.
+- **`SELECT 1`:** The simplest possible SQL query to confirm the database is responding.
+
+**Mistakes / issues noticed:**
+
+- No new errors in this step. The same Starlette `httpx2` deprecation warning appeared in `pytest` (both tests passed).
+
+---
+
 ## Next step
 
-**Phase 1 --- Step 1.2: Add app config (`config.py`) and SQLAlchemy database setup.**
+**Phase 1 --- Step 1.3: Add Alembic and create the first database migration.**
 
-Add a small `backend/app/config.py` to load settings from `.env`, install `sqlalchemy`, create `backend/app/database.py` with a database engine and session helper, and verify FastAPI + SQLAlchemy can run `SELECT 1` against PostgreSQL.
+Install `alembic`, configure it to use `DATABASE_URL` from `app.config`, add one tiny test table model (or health/note table), generate and apply the first migration, and verify reading/writing a record works.
