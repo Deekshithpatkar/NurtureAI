@@ -938,15 +938,14 @@ met:
 
 ## Current project status
 
-**Project stage:** Phase 0 --- Project foundation (Step 0.1 complete).
+**Project stage:** Planning / repository initialization.
 
   Area                            Status
   ------------------------------- ---------------------
   Project requirements            Defined
   Modular monolith architecture   Planned
-  Repository setup (`.gitignore`, `.env.example`, `requirements.txt`) Done (Step 0.1)
-  PostgreSQL                      Selected (not yet connected)
-  Gemini API                      Selected (not yet connected)
+  PostgreSQL                      Selected
+  Gemini API                      Selected
   Backend                         Not yet implemented
   RAG                             Planned
   Memory                          Planned
@@ -958,49 +957,11 @@ met:
 
 ### Immediate next step
 
-**Step 0.2 --- Create Python virtual environment and minimal FastAPI app.**
+**Step 0.1 --- Initialize the repository.**
 
-Set up a virtual environment (`.venv`), install only the initial packages needed (`fastapi`, `uvicorn`, `pytest`), record them in `requirements.txt`, create the smallest FastAPI app with a `/health` endpoint, run it, and verify it works.
-
-------------------------------------------------------------------------
-
-## Step-by-step progress log
-
-This section is updated after every step (and whenever a mistake happens and gets fixed) so it is easy to follow how the project was built from scratch.
-
-### Step 0.1 --- Initialize the repository and local config files
-
-**What we did:**
-
--   Read this `README.md` to confirm the plan and rules (one small step at a time).
--   Created `.env` (stored only on this computer, never uploaded to GitHub) with `APP_ENV`, `GEMINI_API_KEY`, and `DATABASE_URL`.
--   Created `.env.example` with safe placeholder values so others know which environment variables are needed without exposing real secrets.
--   Created `.gitignore` to keep `.env`, `.venv/`, Python cache files, test caches, and editor/OS files out of GitHub.
--   Created `requirements.txt` as a starter file (packages will be added one step at a time as we need them).
--   Initialized Git locally on branch `main` and connected it to `https://github.com/Deekshithpatkar/NurtureAI.git`.
--   Checked that `.env` is ignored by Git so no API key or database password is committed.
--   Committed and pushed the initial files (including the architecture diagrams already in the folder).
-
-**Files added or updated:**
-
--   `.env` (local only --- ignored by Git)
--   `.env.example`
--   `.gitignore`
--   `requirements.txt`
--   `README.md` (updated status and added this log)
-
-**Note for beginners:**
-
--   `.env` holds private keys/passwords. Never push it to GitHub.
--   `.env.example` is the safe template version you *do* push to GitHub.
--   `requirements.txt` lists Python packages needed to run the project.
--   Notice the database name in `DATABASE_URL` is `NutureAI` (we kept it exactly as provided; we will double-check the actual database name in PostgreSQL during Phase 1).
-
-**Mistakes / issues noticed:**
-
--   *Typo check:* The user's `DATABASE_URL` used `NutureAI` instead of `NurtureAI`. Kept as-is in `.env` for now; we will verify it when connecting to PostgreSQL in Phase 1.
--   *GitHub remote check inside sandbox:* The first `git ls-remote` was blocked by the sandbox network policy (403), so it was re-run with network access and succeeded.
--   *Code security reminder:* Because the API key and database password were shared in chat, it is good practice to rotate them later.
+Create the GitHub repository, add this README, add `.gitignore`, and
+verify the initial commit and push. Do not build the FastAPI application
+in the same step.
 
 ------------------------------------------------------------------------
 
