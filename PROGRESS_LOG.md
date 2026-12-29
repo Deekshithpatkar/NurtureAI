@@ -146,8 +146,47 @@ cd D:\NurtureAI\backend
 
 ---
 
+## Phase 1 --- Step 1.1: Confirm local PostgreSQL connectivity
+
+**Status:** Done
+
+**What we did:**
+
+- Installed `python-dotenv==1.2.5` and `pg8000==1.31.8` inside `backend/.venv`.
+- Updated `requirements.txt` with those two packages.
+- Created a tiny script `backend/check_db.py` that reads `DATABASE_URL` from `.env`, connects to PostgreSQL using `pg8000`, and prints the connected database name and PostgreSQL version (without printing the password).
+- Caught and fixed the database name typo (`NutureAI` → `NurtureAI`) in both `.env` and `.env.example`.
+- Re-ran `backend/check_db.py` and verified it connected to **`NurtureAI`** on **PostgreSQL 18.4**.
+
+**Files added or updated:**
+
+- `backend/check_db.py` (new)
+- `requirements.txt` (added `python-dotenv==1.2.5` and `pg8000==1.31.8`)
+- `.env.example` (fixed `NutureAI` → `NurtureAI`)
+- `.env` (local only, ignored by Git --- fixed `NutureAI` → `NurtureAI`)
+- `PROGRESS_LOG.md` (this entry)
+
+**Simple explanation for beginners:**
+
+- **`python-dotenv`:** Reads the key/value pairs inside your `.env` file so your Python code can use them with `os.getenv("DATABASE_URL")` without hardcoding passwords in code.
+- **`pg8000`:** A pure-Python PostgreSQL driver (lets Python talk to PostgreSQL).
+- **`urlparse` and `unquote`:** Splits the connection URL into host, port, username, password, and database name, and converts `%40` back into `@` for the password.
+- **`SELECT current_database(), version();`:** A harmless read-only SQL query to prove the connection actually works.
+
+**How to run it yourself (PowerShell):**
+
+```powershell
+D:\NurtureAI\backend\.venv\Scripts\python.exe D:\NurtureAI\backend\check_db.py
+```
+
+**Mistakes / issues noticed & fixed:**
+
+- *Database name typo (`3D000`):* The first run failed with `pg8000.exceptions.DatabaseError: database "NutureAI" does not exist`. Checking `pg_database` showed the real database is named `NurtureAI` (with the `r`). Fixed both `.env` and `.env.example` and re-ran successfully.
+
+---
+
 ## Next step
 
-**Phase 1 --- Step 1.1: Confirm local PostgreSQL connectivity.**
+**Phase 1 --- Step 1.2: Add app config (`config.py`) and SQLAlchemy database setup.**
 
-Verify that PostgreSQL is running locally, check the exact database name (`NutureAI` vs `NurtureAI` from `.env`), and confirm our credentials work using `pg8000` (before adding SQLAlchemy or Alembic).
+Add a small `backend/app/config.py` to load settings from `.env`, install `sqlalchemy`, create `backend/app/database.py` with a database engine and session helper, and verify FastAPI + SQLAlchemy can run `SELECT 1` against PostgreSQL.
